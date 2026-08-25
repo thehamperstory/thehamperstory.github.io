@@ -1,6 +1,774 @@
-🕯️ Candle products
-🎁 Diwali hampers
-🛍️ Product sections
-📱 WhatsApp order buttons
-✨ Good Earth–style elegant design
-📱 Mobile-friendly layout
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>The Hamper Story | Thoughtful Gifting</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Georgia, "Times New Roman", serif;
+      background: #f8f5ef;
+      color: #302820;
+      line-height: 1.6;
+    }
+
+    header {
+      background: #fffdf8;
+      border-bottom: 1px solid #e5ded2;
+      padding: 18px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      color: #5c3928;
+    }
+
+    .logo span {
+      display: block;
+      font-size: 11px;
+      letter-spacing: 4px;
+      text-align: center;
+      font-weight: normal;
+      color: #92745d;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #49372b;
+      margin-left: 25px;
+      font-size: 15px;
+    }
+
+    nav a:hover {
+      color: #9b6847;
+    }
+
+    .hero {
+      min-height: 78vh;
+      display: flex;
+      align-items: center;
+      padding: 70px 8%;
+      background:
+        linear-gradient(rgba(248,245,239,0.35), rgba(248,245,239,0.75)),
+        url("https://images.unsplash.com/photo-1603006905003-be475563bc59?auto=format&fit=crop&w=1800&q=85")
+        center/cover;
+    }
+
+    .hero-content {
+      max-width: 600px;
+      background: rgba(255,253,248,0.88);
+      padding: 50px;
+    }
+
+    .small-title {
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      font-size: 12px;
+      color: #98745b;
+      margin-bottom: 15px;
+    }
+
+    .hero h1 {
+      font-size: clamp(42px, 6vw, 72px);
+      line-height: 1.05;
+      font-weight: normal;
+      color: #4c3023;
+      margin-bottom: 22px;
+    }
+
+    .hero p {
+      font-size: 18px;
+      color: #5e5147;
+      margin-bottom: 30px;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 14px 28px;
+      background: #62402f;
+      color: white;
+      text-decoration: none;
+      font-family: Arial, sans-serif;
+      font-size: 13px;
+      letter-spacing: 1px;
+      transition: 0.3s;
+    }
+
+    .button:hover {
+      background: #8c6248;
+    }
+
+    section {
+      padding: 80px 8%;
+    }
+
+    .section-heading {
+      text-align: center;
+      max-width: 650px;
+      margin: 0 auto 45px;
+    }
+
+    .section-heading h2 {
+      font-size: 40px;
+      font-weight: normal;
+      color: #513526;
+      margin-bottom: 12px;
+    }
+
+    .section-heading p {
+      color: #76685d;
+      font-family: Arial, sans-serif;
+      font-size: 15px;
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .product {
+      background: #fffdf9;
+      border: 1px solid #e8dfd4;
+      overflow: hidden;
+      transition: 0.3s;
+    }
+
+    .product:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 30px rgba(70,45,30,0.08);
+    }
+
+    .product img {
+      width: 100%;
+      height: 330px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .product-info {
+      padding: 25px;
+      text-align: center;
+    }
+
+    .product-info h3 {
+      font-size: 23px;
+      font-weight: normal;
+      color: #513526;
+      margin-bottom: 8px;
+    }
+
+    .product-info p {
+      font-family: Arial, sans-serif;
+      color: #7a6b60;
+      font-size: 14px;
+      margin-bottom: 15px;
+    }
+
+    .price {
+      display: block;
+      font-size: 18px;
+      color: #694735;
+      margin-bottom: 18px;
+    }
+
+    .story {
+      background: #eee7dc;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 60px;
+    }
+
+    .story img {
+      width: 100%;
+      height: 500px;
+      object-fit: cover;
+    }
+
+    .story-content h2 {
+      font-size: 45px;
+      font-weight: normal;
+      color: #513526;
+      margin-bottom: 20px;
+    }
+
+    .story-content p {
+      font-family: Arial, sans-serif;
+      color: #65574d;
+      margin-bottom: 18px;
+      font-size: 15px;
+    }
+
+    .diwali {
+      text-align: center;
+      background:
+        linear-gradient(rgba(63,39,27,0.68), rgba(63,39,27,0.68)),
+        url("https://images.unsplash.com/photo-1604608672516-f1b9c7b7a1b4?auto=format&fit=crop&w=1800&q=85")
+        center/cover;
+      color: white;
+    }
+
+    .diwali h2 {
+      font-size: 48px;
+      font-weight: normal;
+      margin-bottom: 15px;
+    }
+
+    .diwali p {
+      max-width: 650px;
+      margin: 0 auto 30px;
+      font-family: Arial, sans-serif;
+    }
+
+    .diwali .button {
+      background: white;
+      color: #573a29;
+    }
+
+    .why-us {
+      background: #fffdf9;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 25px;
+      text-align: center;
+    }
+
+    .feature {
+      padding: 25px;
+    }
+
+    .feature-icon {
+      font-size: 35px;
+      margin-bottom: 15px;
+    }
+
+    .feature h3 {
+      font-size: 19px;
+      font-weight: normal;
+      margin-bottom: 8px;
+      color: #55382a;
+    }
+
+    .feature p {
+      font-family: Arial, sans-serif;
+      color: #76695e;
+      font-size: 13px;
+    }
+
+    .contact {
+      text-align: center;
+      background: #eee7dc;
+    }
+
+    .contact h2 {
+      font-size: 42px;
+      font-weight: normal;
+      color: #513526;
+      margin-bottom: 15px;
+    }
+
+    .contact p {
+      font-family: Arial, sans-serif;
+      color: #6e6258;
+      margin-bottom: 25px;
+    }
+
+    footer {
+      background: #3d2a20;
+      color: #e9dfd5;
+      padding: 40px 8%;
+      text-align: center;
+    }
+
+    footer .footer-logo {
+      font-size: 25px;
+      margin-bottom: 8px;
+    }
+
+    footer p {
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+      color: #c6b8aa;
+    }
+
+    @media (max-width: 850px) {
+
+      header {
+        padding: 15px 5%;
+      }
+
+      nav {
+        display: none;
+      }
+
+      .hero {
+        padding: 40px 5%;
+      }
+
+      .hero-content {
+        padding: 35px 25px;
+      }
+
+      .products {
+        grid-template-columns: 1fr;
+      }
+
+      .story {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+
+      .story img {
+        height: 350px;
+      }
+
+      .features {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      section {
+        padding: 60px 5%;
+      }
+    }
+
+    @media (max-width: 500px) {
+
+      .logo {
+        font-size: 22px;
+      }
+
+      .hero h1 {
+        font-size: 43px;
+      }
+
+      .section-heading h2,
+      .story-content h2,
+      .contact h2 {
+        font-size: 34px;
+      }
+
+      .features {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+
+  <header>
+    <div class="logo">
+      The Hamper Story
+      <span>THOUGHTFUL GIFTING</span>
+    </div>
+
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#shop">Shop</a>
+      <a href="#story">Our Story</a>
+      <a href="#diwali">Diwali</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+
+  <!-- HERO -->
+
+  <section class="hero" id="home">
+
+    <div class="hero-content">
+
+      <div class="small-title">
+        Curated With Love
+      </div>
+
+      <h1>
+        Gifts that tell a story.
+      </h1>
+
+      <p>
+        Thoughtfully curated candles and beautiful hampers,
+        made to turn ordinary moments into unforgettable memories.
+      </p>
+
+      <a href="#shop" class="button">
+        EXPLORE COLLECTION
+      </a>
+
+    </div>
+
+  </section>
+
+
+  <!-- PRODUCTS -->
+
+  <section id="shop">
+
+    <div class="section-heading">
+
+      <div class="small-title">
+        Our Collection
+      </div>
+
+      <h2>
+        Little luxuries, beautifully wrapped.
+      </h2>
+
+      <p>
+        Discover our collection of handcrafted candles and
+        thoughtfully curated gifting hampers.
+      </p>
+
+    </div>
+
+
+    <div class="products">
+
+
+      <!-- PRODUCT 1 -->
+
+      <div class="product">
+
+        <img
+          src="https://images.unsplash.com/photo-1602607200547-7c8b1b3e6a7d?auto=format&fit=crop&w=900&q=85"
+          alt="Luxury scented candle"
+        >
+
+        <div class="product-info">
+
+          <h3>
+            Signature Scented Candle
+          </h3>
+
+          <p>
+            Hand-poured with a warm, elegant fragrance.
+          </p>
+
+          <span class="price">
+            ₹599
+          </span>
+
+          <a
+            class="button"
+            href="https://wa.me/919999999999?text=Hi%20The%20Hamper%20Story,%20I%20would%20like%20to%20order%20the%20Signature%20Scented%20Candle."
+            target="_blank"
+          >
+            ORDER ON WHATSAPP
+          </a>
+
+        </div>
+
+      </div>
+
+
+      <!-- PRODUCT 2 -->
+
+      <div class="product">
+
+        <img
+          src="https://images.unsplash.com/photo-1602173574767-37ac01994b2a?auto=format&fit=crop&w=900&q=85"
+          alt="Festive gift hamper"
+        >
+
+        <div class="product-info">
+
+          <h3>
+            Festive Celebration Hamper
+          </h3>
+
+          <p>
+            A beautiful selection of candles and festive treats.
+          </p>
+
+          <span class="price">
+            ₹1,499
+          </span>
+
+          <a
+            class="button"
+            href="https://wa.me/919999999999?text=Hi%20The%20Hamper%20Story,%20I%20would%20like%20to%20order%20the%20Festive%20Celebration%20Hamper."
+            target="_blank"
+          >
+            ORDER ON WHATSAPP
+          </a>
+
+        </div>
+
+      </div>
+
+
+      <!-- PRODUCT 3 -->
+
+      <div class="product">
+
+        <img
+          src="https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=900&q=85"
+          alt="Premium gift box"
+        >
+
+        <div class="product-info">
+
+          <h3>
+            The Luxe Hamper
+          </h3>
+
+          <p>
+            A premium gift box designed for someone special.
+          </p>
+
+          <span class="price">
+            ₹2,499
+          </span>
+
+          <a
+            class="button"
+            href="https://wa.me/919999999999?text=Hi%20The%20Hamper%20Story,%20I%20would%20like%20to%20order%20The%20Luxe%20Hamper."
+            target="_blank"
+          >
+            ORDER ON WHATSAPP
+          </a>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- BRAND STORY -->
+
+  <section class="story" id="story">
+
+    <img
+      src="https://images.unsplash.com/photo-1602523961358-f9f03dd557db?auto=format&fit=crop&w=1200&q=85"
+      alt="Beautifully wrapped gift"
+    >
+
+    <div class="story-content">
+
+      <div class="small-title">
+        Our Story
+      </div>
+
+      <h2>
+        Every gift has a story.
+      </h2>
+
+      <p>
+        At The Hamper Story, we believe gifting is more than
+        simply giving something beautiful.
+      </p>
+
+      <p>
+        It is about celebrating relationships, remembering
+        special moments and making someone feel truly loved.
+      </p>
+
+      <p>
+        Every candle, box and hamper is thoughtfully selected
+        and beautifully presented to make your gift memorable.
+      </p>
+
+      <a href="#contact" class="button">
+        KNOW OUR STORY
+      </a>
+
+    </div>
+
+  </section>
+
+
+  <!-- DIWALI -->
+
+  <section class="diwali" id="diwali">
+
+    <div class="small-title">
+      Coming Soon
+    </div>
+
+    <h2>
+      A Diwali to Remember
+    </h2>
+
+    <p>
+      Discover our exclusive Diwali gifting collection,
+      created for family, friends, clients and everyone
+      who makes your world brighter.
+    </p>
+
+    <a
+      class="button"
+      href="https://wa.me/919999999999?text=Hi%20The%20Hamper%20Story,%20I%20want%20to%20know%20about%20your%20Diwali%20hampers."
+      target="_blank"
+    >
+      ENQUIRE ON WHATSAPP
+    </a>
+
+  </section>
+
+
+  <!-- WHY US -->
+
+  <section class="why-us">
+
+    <div class="section-heading">
+
+      <div class="small-title">
+        Why The Hamper Story
+      </div>
+
+      <h2>
+        Made with thought.
+      </h2>
+
+    </div>
+
+
+    <div class="features">
+
+      <div class="feature">
+
+        <div class="feature-icon">
+          🕯️
+        </div>
+
+        <h3>
+          Thoughtfully Curated
+        </h3>
+
+        <p>
+          Every product is selected with care.
+        </p>
+
+      </div>
+
+
+      <div class="feature">
+
+        <div class="feature-icon">
+          🎁
+        </div>
+
+        <h3>
+          Beautifully Wrapped
+        </h3>
+
+        <p>
+          Elegant presentation for every occasion.
+        </p>
+
+      </div>
+
+
+      <div class="feature">
+
+        <div class="feature-icon">
+          ❤️
+        </div>
+
+        <h3>
+          Made With Love
+        </h3>
+
+        <p>
+          Personal touches that make gifts special.
+        </p>
+
+      </div>
+
+
+      <div class="feature">
+
+        <div class="feature-icon">
+          ✨
+        </div>
+
+        <h3>
+          Perfect for Every Occasion
+        </h3>
+
+        <p>
+          Birthdays, festivals, weddings and more.
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- CONTACT -->
+
+  <section class="contact" id="contact">
+
+    <div class="small-title">
+      Let's Create Something Special
+    </div>
+
+    <h2>
+      Have a custom gift in mind?
+    </h2>
+
+    <p>
+      Tell us what you're looking for and we'll help you
+      create the perfect hamper.
+    </p>
+
+    <a
+      class="button"
+      href="https://wa.me/919999999999?text=Hi%20The%20Hamper%20Story,%20I%20would%20like%20to%20create%20a%20custom%20gift%20hamper."
+      target="_blank"
+    >
+      CHAT ON WHATSAPP
+    </a>
+
+  </section>
+
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    <div class="footer-logo">
+      The Hamper Story
+    </div>
+
+    <p>
+      Thoughtful gifting, beautifully told.
+    </p>
+
+    <br>
+
+    <p>
+      © 2026 The Hamper Story. All rights reserved.
+    </p>
+
+  </footer>
+
+</body>
+</html>
